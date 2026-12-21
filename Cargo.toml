@@ -1,0 +1,33 @@
+[package]
+name = "raycast-cn"
+version = "0.1.0"
+edition = "2021"
+description = "RayCN —— 用 Rust 编写的中文 macOS 启动器（Spotlight / Raycast 替代品）"
+build = "build.rs"
+license = "MIT"
+
+[dependencies]
+eframe = "0.29"            # GUI（egui + winit + glow）
+global-hotkey = "0.6"      # 全局快捷键（默认 Option+Space）
+fuzzy-matcher = "0.3"      # 模糊匹配
+pinyin = "0.10"            # 中文 → 拼音 / 首字母
+plist = "1"                # 读取 .app 的 Info.plist / 本地化名称
+arboard = "3"              # 剪贴板
+ttf-parser = "0.24"        # 从 .ttc 字体集合中挑选简体中文字形
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+dirs = "5"
+chrono = "0.4"             # 文本片段、计算器里的日期 / 时间
+chrono-tz = "0.10"         # 时区换算
+ureq = { version = "2", features = ["socks-proxy"] }  # 调用大模型接口（流式）、获取汇率；支持 SOCKS5 代理
+image = { version = "0.25", default-features = false, features = ["png", "jpeg"] }  # 解码应用图标、脚本图标
+tray-icon = "0.19"         # 菜单栏图标
+notify = "6.1"             # 监听文件变化（FSEvents），实时更新文件索引
+
+[target.'cfg(target_os = "macos")'.dependencies]
+objc2 = "0.5"              # 调用 NSApplication：隐藏 Dock 图标、显示/隐藏窗口
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+strip = true

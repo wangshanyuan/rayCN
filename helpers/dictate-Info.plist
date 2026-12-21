@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>CFBundleIdentifier</key><string>com.yuanshuo.raycn.dictate</string>
+  <key>CFBundleName</key><string>RayCN 听写</string>
+  <key>CFBundleVersion</key><string>1</string>
+  <key>NSMicrophoneUsageDescription</key><string>RayCN 听写需要使用麦克风，把你说的话转成文字。</string>
+  <key>NSSpeechRecognitionUsageDescription</key><string>RayCN 听写使用 macOS 语音识别（优先本地离线识别）把语音转成文字。</string>
+</dict>
+</plist>
